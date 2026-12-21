@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Resume | Phloichomphoo Hem</title>
+<meta name="description" content="Online Resume ของ พลอยชมพู เหม (Phloichomphoo Hem) นักศึกษาสาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยเทคโนโลยีราชมงคลตะวันออก วิทยาเขตบางพระ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f7fb; --card:#ffffff; --ink:#1b2430; --muted:#5b6778;
+    --brand:#1f6feb; --brand-d:#1553b8; --line:#e2e8f0; --chip:#e8f0fe; --chip-ink:#1a4fb0;
+    --hero1:#1f6feb; --hero2:#0b3a8a;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#0e141b; --card:#161e29; --ink:#e8edf3; --muted:#9aa7b8; --brand:#6aa3ff; --brand-d:#9bc0ff;
+      --line:#263243; --chip:#1d2b45; --chip-ink:#a9c8ff; --hero1:#1b4fb3; --hero2:#0a1f4d;}
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans Thai","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7;font-size:16px}
+  a{color:var(--brand);text-decoration:none} a:hover{text-decoration:underline}
+
+  /* language toggle */
+  .lang-switch{position:fixed;top:14px;right:16px;z-index:10;display:flex;background:rgba(255,255,255,.95);
+    border-radius:999px;padding:3px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+  .lang-switch button{border:0;background:transparent;color:#334;font:600 14px "Inter",sans-serif;padding:6px 16px;
+    border-radius:999px;cursor:pointer}
+  .lang-switch button[aria-pressed="true"]{background:var(--brand);color:#fff}
+  .lang-switch button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+  /* language visibility */
+  html[lang="th"] [data-l="en"], html[lang="en"] [data-l="th"]{display:none!important}
+
+  header.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:64px 16px 56px}
+  .hero-in{max-width:960px;margin:0 auto;display:flex;gap:36px;align-items:center}
+  .avatar{width:190px;height:236px;object-fit:cover;object-position:center 20%;border-radius:18px;
+    border:4px solid rgba(255,255,255,.85);box-shadow:0 10px 30px rgba(0,0,0,.35);flex:none;background:#fff}
+  .hero h1{margin:0 0 4px;font-size:2.1rem;line-height:1.25}
+  .hero .sub{margin:0 0 16px;opacity:.92;font-size:1.05rem}
+  .contact{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.95rem}
+  .contact a{color:#fff;text-decoration:underline;text-underline-offset:3px;word-break:break-all}
+
+  main{max-width:960px;margin:-28px auto 40px;padding:0 16px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 28px;margin-bottom:18px;
+    box-shadow:0 2px 10px rgba(20,40,80,.05)}
+  h2{margin:0 0 14px;font-size:1.15rem;letter-spacing:.04em;text-transform:uppercase;color:var(--brand);
+    padding-bottom:8px;border-bottom:2px solid var(--line)}
+  h3{margin:0;font-size:1.05rem}
+  p{margin:.3rem 0}
+  .muted{color:var(--muted)}
+  ul{margin:.4rem 0 .2rem;padding-left:1.2rem} li{margin:.2rem 0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
+  .chip{background:var(--chip);color:var(--chip-ink);padding:2px 12px;border-radius:999px;font-size:.9rem;font-weight:500}
+  .skill-row{margin-bottom:12px}
+  .skill-row b{display:block;font-size:.92rem;color:var(--muted);font-weight:600}
+  .project{padding:14px 0;border-top:1px dashed var(--line)}
+  .project:first-of-type{border-top:0;padding-top:4px}
+  .tech{font-size:.92rem;color:var(--muted)}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 16px 36px}
+
+  @media (max-width:720px){
+    .hero-in{flex-direction:column;text-align:center}
+    .contact{justify-content:center}
+    .grid2{grid-template-columns:1fr}
+    .hero h1{font-size:1.6rem}
+    section{padding:20px}
+  }
+  @media print{ .lang-switch{display:none} header.hero{color:#000;background:none} .contact a{color:#000} }
+</style>
+</head>
+<body>
+
+<div class="lang-switch" role="group" aria-label="Language / ภาษา">
+  <button type="button" id="btn-th" aria-pressed="true">TH</button>
+  <button type="button" id="btn-en" aria-pressed="false">EN</button>
+</div>
+
+<header class="hero">
+  <div class="hero-in">
+    <img class="avatar" src="study.jpg" alt="รูปโปรไฟล์ พลอยชมพู เหม / Profile photo of Phloichomphoo Hem">
+    <div>
+      <h1>
+        <span data-l="th">พลอยชมพู เหม</span>
+        <span data-l="en">Phloichomphoo Hem</span>
+      </h1>
+      <p class="sub">
+        <span data-l="th">นักศึกษาฝึกงาน / สหกิจศึกษา สาขาวิชาวิทยาการคอมพิวเตอร์ (Software Developer / Data Analyst Intern)</span>
+        <span data-l="en">Computer Science Intern / Cooperative Education Student (Software Developer / Data Analyst Intern)</span>
+      </p>
+      <ul class="contact">
+        <li><span data-l="th">โทร:</span><span data-l="en">Tel:</span> <a href="tel:0966968932">096-696-8932</a></li>
+        <li><span data-l="th">อีเมล:</span><span data-l="en">Email:</span> <a href="mailto:Phloichomphoo.hem@rmutto.ac.th">Phloichomphoo.hem@rmutto.ac.th</a></li>
+        <li>GitHub: <a href="https://github.com/phloichomphoohem-commits" target="_blank" rel="noopener">github.com/phloichomphoohem-commits</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- OBJECTIVE -->
+  <section id="objective">
+    <h2><span data-l="th">เป้าหมายการฝึกงาน (Career Objective)</span><span data-l="en">Career Objective</span></h2>
+    <p data-l="th">ในตำแหน่ง การพัฒนาซอฟต์แวร์ (Software Development) (นักศึกษาฝึกงาน)</p>
+    <p data-l="en">Seeking a Software Development internship position (Cooperative Education student).</p>
+    <p class="muted">
+      <span data-l="th">ที่อยู่: 919/229 หมู่ที่ 12 ถ.ทุ่งสุขลา อำเภอศรีราชา ชลบุรี 20230 ประเทศไทย</span>
+      <span data-l="en">Address: 919/229 Moo 12, Thung Sukhla Rd., Si Racha, Chonburi 20230, Thailand</span>
+    </p>
+    <p class="muted">
+      <span data-l="th">ช่วงเวลาที่พร้อมปฏิบัติงาน: สหกิจศึกษา / ฝึกงานเต็มเวลา</span>
+      <span data-l="en">Availability: Full-time internship / cooperative education</span>
+    </p>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <h2><span data-l="th">ประวัติการศึกษา (Education)</span><span data-l="en">Education</span></h2>
+    <h3>
+      <span data-l="th">มหาวิทยาลัยเทคโนโลยีราชมงคลตะวันออก วิทยาเขตบางพระ</span>
+      <span data-l="en">Rajamangala University of Technology Tawan-ok (Bangphra Campus)</span>
+    </h3>
+    <p>
+      <span data-l="th">วิทยาศาสตรบัณฑิต (วท.บ.) สาขาวิชาวิทยาการคอมพิวเตอร์ · คณะวิทยาศาสตร์และเทคโนโลยี</span>
+      <span data-l="en">B.Sc. in Computer Science · Faculty of Science and Technology</span>
+    </p>
+    <ul>
+      <li><span data-l="th">คาดว่าจะสำเร็จการศึกษา: 2570 (ค.ศ. 2027)</span><span data-l="en">Expected Graduation: 2027</span></li>
+      <li><span data-l="th">เกรดเฉลี่ยสะสม (GPAX): 2.87</span><span data-l="en">Cumulative GPAX: 2.87</span></li>
+    </ul>
+    <p class="muted"><span data-l="th">รายวิชาที่เกี่ยวข้อง:</span><span data-l="en">Relevant Coursework:</span></p>
+    <div class="chips">
+      <span class="chip">Software Engineering</span>
+      <span class="chip">Computer Graphics</span>
+      <span class="chip">System Analysis and Design</span>
+      <span class="chip">Software Engineering and Project Management</span>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2><span data-l="th">ทักษะทางเทคนิค (Skills)</span><span data-l="en">Technical Skills</span></h2>
+      <div class="skill-row"><b><span data-l="th">ภาษาโปรแกรม</span><span data-l="en">Languages</span></b>
+        <div class="chips"><span class="chip">C</span><span class="chip">Python</span></div></div>
+      <div class="skill-row"><b><span data-l="th">เครื่องมือพัฒนา</span><span data-l="en">Developer Tools</span></b>
+        <div class="chips"><span class="chip">Figma</span></div></div>
+    </section>
+
+    <!-- SOFT SKILLS -->
+    <section id="languages">
+      <h2><span data-l="th">ทักษะเสริมและภาษา</span><span data-l="en">Soft Skills &amp; Languages</span></h2>
+      <ul>
+        <li><span data-l="th">กัมพูชา
+    
+        </span><span data-l="en">Cambodia
+        
+        </span></li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2><span data-l="th">โครงงานและผลงานทางวิชาการ (Projects)</span><span data-l="en">Academic &amp; Personal Projects</span></h2>
+
+    <article class="project">
+      <h3><span data-l="th">1. พัฒนาแอปพลิเคชัน</span><span data-l="en">1. Mobile Application Development</span></h3>
+      <p class="tech">Tech Stack: MIT App Inventor</p>
+      <ul data-l="th">
+        <li>แพลตฟอร์มสร้างแอปพลิเคชันบนเว็บ ที่ช่วยให้สร้างแอปมือถือ (โดยเฉพาะระบบ Android) ได้ง่าย โดยลากวางและต่อบล็อกคำสั่งแทนการพิมพ์โค้ดยาว ๆ</li>
+        <li>Google ร่วมพัฒนาและส่งต่อให้สถาบันเทคโนโลยีแมสซาชูเซตส์ (MIT) ดูแลต่อเพื่อเน้นด้านการศึกษาและผู้เริ่มต้น</li>
+      </ul>
+      <ul data-l="en">
+        <li>A web-based app-building platform that makes it easy to create mobile apps (especially Android) by dragging, dropping and connecting blocks instead of writing long code.</li>
+        <li>Co-developed by Google and handed over to the Massachusetts Institute of Technology (MIT) to maintain, with a focus on education and beginners.</li>
+      </ul>
+    </article>
+
+    <article class="project">
+      <h3><span data-l="th">2. ทดสอบและสแกนช่องโหว่เว็บไซต์</span><span data-l="en">2. Website Vulnerability Testing &amp; Scanning</span></h3>
+      <p class="tech">Tech Stack: OWASP ZAP (Zed Attack Proxy)</p>
+      <ul data-l="th">
+        <li>เครื่องมือโอเพนซอร์สฟรีสำหรับนักพัฒนาและผู้เชี่ยวชาญด้านความปลอดภัย ใช้สแกนหาช่องโหว่ของเว็บแอปพลิเคชัน</li>
+        <li>ทดสอบเจาะระบบ การพัฒนาซอฟต์แวร์ และสาย DevSecOps</li>
+      </ul>
+      <ul data-l="en">
+        <li>A free, open-source tool for developers and security professionals used to scan web applications for vulnerabilities.</li>
+        <li>Applied to penetration testing, software development and DevSecOps workflows.</li>
+      </ul>
+    </article>
+
+    <article class="project">
+      <h3><span data-l="th">3. ต่อวงจรพัดลมระบายอากาศอัตโนมัติ</span><span data-l="en">3. Automatic Ventilation Fan Circuit</span></h3>
+      <p class="tech">Tech Stack: Thonny, USB Charger / Adapter, USB, DC 5V (PWM DC Motor Speed Controller), Breadboard, Jumper wire</p>
+      <ul data-l="th">
+        <li>เซนเซอร์ตรวจจับกลิ่น/แก๊สรับค่าความเข้มข้นของกลิ่นในอากาศและส่งสัญญาณไปที่ตัวควบคุม</li>
+        <li>ตัวควบคุมเทียบค่าที่ได้กับเกณฑ์ที่ตั้งไว้ หากกลิ่นแรงเกินเกณฑ์จะสั่งเปิดสวิตช์/ตัวขับเพื่อจ่ายไฟให้พัดลมทำงาน</li>
+        <li>พัดลมดูดอากาศที่มีกลิ่นออกจากพื้นที่จนอากาศเริ่มสะอาดขึ้นและค่าต่ำกว่าเกณฑ์ ตัวควบคุมจึงสั่งตัดไฟให้พัดลมหยุดทำงาน</li>
+      </ul>
+      <ul data-l="en">
+        <li>An odor/gas sensor measures the concentration of odor in the air and sends a signal to the controller.</li>
+        <li>The controller compares the reading with a preset threshold; if the odor exceeds it, the controller switches on the driver to power the fan.</li>
+        <li>The fan draws the odorous air out until the air is cleaner and the reading falls below the threshold, then the controller cuts power and the fan stops.</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- ACTIVITIES -->
+  <section id="activities">
+    <h2><span data-l="th">กิจกรรมและการอบรม (Activities &amp; Certifications)</span><span data-l="en">Activities &amp; Certifications</span></h2>
+    <ul>
+      <li><span data-l="th">[2567] สตาฟฟ์ งานวิทยาศาสตร์</span><span data-l="en">[2024] Staff, Science Event</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <span data-l="th">© 2026 พลอยชมพู เหม · Online Resume</span>
+  <span data-l="en">© 2026 Phloichomphoo Hem · Online Resume</span>
+</footer>
+
+<script>
+(function(){
+  var KEY='resume-lang';
+  function set(lang){
+    document.documentElement.lang=lang;
+    document.getElementById('btn-th').setAttribute('aria-pressed',lang==='th');
+    document.getElementById('btn-en').setAttribute('aria-pressed',lang==='en');
+    document.title = lang==='th' ? 'Online Resume | พลอยชมพู เหม' : 'Online Resume | Phloichomphoo Hem';
+    try{localStorage.setItem(KEY,lang)}catch(e){}
+  }
+  var saved=null;
+  try{saved=localStorage.getItem(KEY)}catch(e){}
+  var q=(location.search.match(/[?&]lang=(th|en)/)||[])[1];
+  set(q||saved||'th');
+  document.getElementById('btn-th').onclick=function(){set('th')};
+  document.getElementById('btn-en').onclick=function(){set('en')};
+})();
+</script>
+</body>
+</html>
